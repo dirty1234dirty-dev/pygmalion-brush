@@ -3,7 +3,7 @@ name: pygmalion-brush
 description: "把角色需求、參考圖與故事，整理成可重複使用的角色設定資產、畫風卡、批量生成計畫與品質檢查紀錄，處理身份一致性、手部偽影與參考圖污染。Use when the user asks to design a character sheet or turnaround, distill a reference image into a reusable style, plan batch image generation, turn a story into manga pages, or QC generated art for identity drift and artifacts. 觸發詞：角色設定、角色三視圖、三視圖、角色立繪、漫畫、漫畫頁、畫風蒸餾、批量出圖、參考圖、品質檢查、插畫、生圖提示詞、設定圖、生成圖、偽影、身份一致性、character sheet、style distill。"
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   language: "zh-TW"
   tags: [character-sheet, style-distillation, image-generation, quality-control, prompt-engineering]
 ---
