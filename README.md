@@ -1,15 +1,77 @@
-<p align="center">
+<div align="center">
   <img src="assets/banner.jpg" alt="Pygmalion Brush — Mousai Atelier 07" width="100%">
-</p>
+</div>
+
+<h1 align="center">Pygmalion Brush · Character & Style Pipeline</h1>
+
+<p align="center"><b>Stop re-inventing the same character on every generation — and stop feeding failed images back as references.</b></p>
 
 <p align="center">
   <a href="https://github.com/dirty1234dirty-dev/pygmalion-brush"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-pygmalion--brush-0D1117?style=flat-square&logo=github&logoColor=white"></a>
-  <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img alt="OLITHM" src="https://img.shields.io/badge/OLITHM-olithm.com-F472B6?style=flat-square&logo=googlechrome&logoColor=white"></a>
+  <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img alt="OLITHM" src="https://img.shields.io/badge/OLITHM-olithm.com-4F9DFF?style=flat-square&logo=googlechrome&logoColor=white"></a>
   <img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-Mousai%20Atelier-8B5CF6?style=flat-square">
   <img alt="MIT" src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-blue?style=flat-square">
 </p>
 
-<p align="center"><a href="README.en.md">English</a> · <b>繁體中文</b> · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a></p>
+
+<p align="center">Part of <b>Mousai Atelier</b> — ten standalone Agent Skills. Built by <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush">OLITHM</a>.</p>
+
+---
+
+## OlithmRouter · Unified LLM API Gateway
+
+<div align="center">
+  <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/router-banner-dark.png">
+      <img src="assets/router-banner-light.png" alt="OlithmRouter — unified LLM API gateway: one key for GPT, Claude, and Gemini" width="100%">
+    </picture>
+  </a>
+</div>
+
+Every skill in this series is built and maintained by OLITHM, and agents need a dependable model endpoint to run on. [**OlithmRouter**](https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush) is our own **unified LLM API gateway**: **one API key, one Base URL**. A single domain speaks the **OpenAI, Anthropic, and Gemini** protocols natively and serves GPT, Claude, Gemini, Grok, DeepSeek, GLM, Kimi, and more. Codex, Claude Code, Gemini CLI, and OpenCode connect by changing one line of Base URL. Stable groups hold a 99%+ availability rate, failover happens only when an upstream really errors, models are never silently downgraded, and usage is metered and itemised.
+
+<p>
+  <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img alt="Website" src="https://img.shields.io/badge/website-olithm.com-4F9DFF?style=flat-square&logo=googlechrome&logoColor=white"></a>
+  <a href="https://olithm.com/models?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img alt="Model catalog" src="https://img.shields.io/badge/models-live%20pricing-2EA043?style=flat-square"></a>
+  <a href="https://olithm.com/docs?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img alt="API docs" src="https://img.shields.io/badge/API%20docs-quick%20start-0A84FF?style=flat-square"></a>
+  <a href="https://github.com/dirty1234dirty-dev/OLAPIConnect"><img alt="One-click Windows client" src="https://img.shields.io/badge/Windows%20client-one--click%20setup-0078D4?style=flat-square&logo=windows&logoColor=white"></a>
+</p>
+
+---
+
+## What it is
+
+Pygmalion Brush is a standalone Agent Skill for AI image production. It turns a brief, a reference image, or a story into reusable character sheets, style cards, batch generation plans, and QC records.
+
+- Character sheets: extract the cast from text or a group image, then define front/back head, front/back body, outfit, and state variants.
+- Style distillation: classify the medium, extract visual grammar and material anchors, and converge through a multi-round test matrix.
+- Generation plans: ordered tasks with output paths, reference roles, and acceptance sentences. The default is to plan, not submit.
+- Seven-dimension QC for every image, with three verdicts: usable, atmosphere-only, or reject.
+- Failed images are removed from the reference chain so the next batch does not inherit the defect.
+
+## Who it is for
+
+**Good fit:** Illustrators, comic artists, character designers, game-art pre-production teams, and small teams that need identity consistency across batches.
+
+**Not a fit:** One-off images that need no continuity, licensing negotiation, or compliance decisions about real people's likeness.
+
+## What you get
+
+- A one-page brief covering purpose, characters, banned elements, delivery count, and acceptance.
+- A style card plus test images or a test matrix.
+- Character sheets with identity anchors and clean, separate views.
+- A batch plan where every row has a path, a reference role, and an acceptance sentence.
+- Per-image QC verdicts and a registry of usable assets.
+
+## Install in 30 seconds
+
+Each project is one self-contained folder. Copy it into your agent's skills directory and keep the folder name as the skill name.
+
+```bash
+git clone https://github.com/dirty1234dirty-dev/pygmalion-brush.git
 
 <!-- community-badges:start -->
 <p align="center">
@@ -20,58 +82,6 @@
 </p>
 <!-- community-badges:end -->
 
-# Pygmalion Brush · 角色與畫風流水線
-
-> Mousai Atelier（繆思工坊）系列第 07 個專案 · 由 [OLITHM](https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush) 製作。
-
-
-把角色需求、參考圖與故事，變成可重複使用的設定資產、生成計畫與通過檢查的圖片。Mousai Atelier（繆思工坊）系列專案之一，單獨安裝即可使用。
-
-## OlithmRouter · 統一 LLM API 中轉站
-
-<div align="center">
-  <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/router-banner-dark.png">
-      <img src="assets/router-banner-light.png" alt="OlithmRouter — 統一 LLM API 中轉站：一個 Key 接入 GPT、Claude、Gemini" width="100%">
-    </picture>
-  </a>
-</div>
-
-本系列技能由 OLITHM 製作與維護；Agent 要穩定跑起來，還需要一個可靠的模型入口。[**OlithmRouter**](https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush) 是 OLITHM 自營的 **統一 LLM API 中轉站**：**一個 API Key、一個 Base URL**，同一個域名原生支援 **OpenAI、Anthropic、Gemini** 三種協議，接入 GPT、Claude、Gemini、Grok、DeepSeek、GLM、Kimi 等模型。Codex、Claude Code、Gemini CLI、OpenCode 只改一行 Base URL 即可使用；穩定分組可用率 99%+，上游真出錯才自動切換，模型絕不降級，按量計費、逐條可查。
-
-<p>
-  <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img alt="官網" src="https://img.shields.io/badge/%E5%AE%98%E7%B6%B2-olithm.com-4F9DFF?style=flat-square&logo=googlechrome&logoColor=white"></a>
-  <a href="https://olithm.com/models?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img alt="模型廣場" src="https://img.shields.io/badge/%E6%A8%A1%E5%9E%8B%E5%BB%A3%E5%A0%B4-%E5%8D%B3%E6%99%82%E5%83%B9%E6%A0%BC-2EA043?style=flat-square"></a>
-  <a href="https://olithm.com/docs?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img alt="API 文檔" src="https://img.shields.io/badge/API%20%E6%96%87%E6%AA%94-%E5%BF%AB%E9%80%9F%E9%96%8B%E5%A7%8B-0A84FF?style=flat-square"></a>
-  <a href="https://github.com/dirty1234dirty-dev/OLAPIConnect"><img alt="Windows 客戶端" src="https://img.shields.io/badge/Windows%20%E5%AE%A2%E6%88%B6%E7%AB%AF-%E4%B8%80%E9%8D%B5%E9%85%8D%E7%BD%AE-0078D4?style=flat-square&logo=windows&logoColor=white"></a>
-</p>
-
----
-
-## 這是什麼
-
-AI 出圖最常見的浪費，不是算力，而是沒有資產管理：同一角色每張圖都重新發明，畫風每次靠形容詞猜，批量生成沒有順序，失敗圖又被拿去當下一次的參考。
-
-Pygmalion Brush 處理四件事：
-
-- **角色設定**：從文字或群像抽出角色，建立頭部正背面、身體正背面、服裝與狀態變體。
-- **畫風蒸餾**：判斷媒介大類，抽取視覺語法與材質錨點，用多輪測試收斂成畫風卡。
-- **生成計畫**：把生成拆成有順序、有輸出路徑、有參考圖角色、有驗收條件的任務表；預設不直接提交生成。
-- **品質檢查**：用七個固定維度檢查每張圖，給出可用、只作氣氛、退回三種判定。
-
-適合：個人插畫、漫畫、角色設定、遊戲美術前期、需要跨批次維持身份一致的小團隊。
-
-不適合：只要單張、一次性、不需要延續性的圖；也不處理授權談判或真實人物肖像的合規判斷。
-
-## 安裝
-
-每個 Agent 客戶端都有自己的 skills 目錄。把本資料夾複製進去，並將資料夾改名為 `pygmalion-brush`：
-
-```bash
-# 取得專案
-git clone https://github.com/dirty1234dirty-dev/pygmalion-brush.git
-
 # Claude Code
 mkdir -p "$HOME/.claude/skills"
 cp -R pygmalion-brush ~/.claude/skills/pygmalion-brush
@@ -80,155 +90,155 @@ cp -R pygmalion-brush ~/.claude/skills/pygmalion-brush
 mkdir -p ~/.codex/skills
 cp -R pygmalion-brush ~/.codex/skills/pygmalion-brush
 
-# OpenCode（裝在專案內）
+# OpenCode (project-local)
 mkdir -p .opencode/skills
 cp -R pygmalion-brush .opencode/skills/pygmalion-brush
 ```
 
-其他支援 Agent Skills 的客戶端（Qoder、Cursor、Gemini CLI 等），把資料夾放進它的 skills 目錄即可，路徑以官方文件為準。安裝後開新會話，直接說需求，Agent 會依 `description` 自動載入。
+For other clients that support Agent Skills, copy the same folder into that client's skills directory; use the client's official documentation for the exact path. Open a new session after installing.
 
-> 一次只裝你要的專案，不要把整個系列倉庫塞進 skills 目錄。
+## Quick start
 
-## 快速開始
+Ask naturally. These prompts are intended to route here:
 
-```text
-幫我設計角色三視圖並批量出圖，先給設定卡和計畫，不要直接生成。
-```
+- Design a character turnaround and batch plan. Give me the sheet and plan first; do not generate yet.
+- Distill a reusable style from this reference. Run two test rounds if you have an image tool; otherwise give me the test matrix and prompts.
+- Check this batch for identity consistency and hand artifacts, and tell me which images are atmosphere-only.
 
-```text
-從這張參考圖蒸餾出可複用的畫風；有生圖工具就做兩輪測試，沒有就給我測試矩陣與提示詞。
-```
+The skill separates planning from generation so identity anchors exist before any pixels are spent. When no image tool is available, it still produces sheets, prompts, and a QC matrix.
 
-```text
-檢查這批生成圖的身份一致性和手部偽影，告訴我哪些只能當氣氛參考。
-```
-
-## 演示
+## Demo
 
 <p align="center">
-  <a href="assets/demo.mp4"><img src="assets/demo.webp" alt="Pygmalion Brush 15 秒自動播放演示" width="100%"></a>
+  <a href="assets/demo.mp4"><img src="assets/demo.webp" alt="Pygmalion Brush · Character & Style Pipeline 15-second autoplay demo" width="100%"></a>
 </p>
 
-960×540、20 fps 的 WebP 會自動循環播放；[點擊開啟有聲 MP4](assets/demo.mp4)（1280×720，附原創環境音）。
+<sub>The 960×540, 20 fps WebP loops automatically. Click it to open the MP4 with audio (1280×720).</sub>
 
-畫面為以生成式工具製作的原創示意，用來說明工作流與交付型態；影片由主視覺的慢速運鏡、功能字幕與進度條構成，不是實際軟體介面，也不含第三方商標圖像或素材。
+## How auto-trigger works
 
-## 自動觸發怎麼運作
+The agent reads only `name` and `description` from `SKILL.md` to decide whether to load this skill. The description packs four things into one line: the capability, English intent phrases, bilingual trigger words, and boundaries. That is why you can describe the task instead of calling a command.
 
-- `description` 同時寫了能力、英文意圖與雙語觸發詞，例如「角色三視圖」「畫風蒸餾」「批量出圖」「character sheet」「style distill」。
-- 使用者提到角色設定、立繪正背面、漫畫頁、參考圖資產、生成圖質檢時，應命中本技能。
-- 若只是排版、海報或簡報，不應命中；這些屬於視覺設計決策，不需要角色資產流程。
-- 要縮小觸發範圍，改 `SKILL.md` 的 description 即可，工作流不必動；要擴大，加入你團隊實際會說的詞。
+The skill is selected when your request matches that intent. If it does not trigger, name it once explicitly, for example: “Use the Pygmalion Brush skill to ...”. Then confirm that the installed folder is named `pygmalion-brush`.
 
-## 工作流
+## Workflow
 
-| 階段 | 產出 | 完成條件 |
+| Stage | Output | Done when |
 |---|---|---|
-| 讀懂簡報 | 一頁需求摘要 | 用途、角色、禁用元素、交付數與驗收方式齊全 |
-| 定畫風錨點 | 畫風卡＋測試圖或測試矩陣 | 有工具時兩輪四類已讀圖；無工具時標記未渲染 |
-| 建角色設定卡 | 身份錨點＋獨立視圖 | 背景乾淨、無混景別、命名入庫 |
-| 寫生成計畫 | 任務表 | 每列有路徑、參考角色與驗收句 |
-| 按序生成 | 圖片與參數紀錄 | 只引用已驗收參考，失敗圖不回鏈 |
-| 品質檢查 | 逐張判定 | 七維度有結論，退回有指令 |
-| 重做或登記 | registry | 可用圖有用途，退回圖移出參考目錄 |
-| 批次一致性 | 並排比對結論 | 偏離項有處理，數量對得上 |
+| 1. Read the brief | One-page brief | Purpose, characters, banned elements, count, acceptance |
+| 2. Set style anchors | Style card plus tests or matrix | Two rounds of four test classes, or marked unrendered |
+| 3. Build character sheets | Identity anchors and separate views | Clean background, no mixed views, named and registered |
+| 4. Write the plan | Task table | Every row has path, reference role, acceptance sentence |
+| 5. Generate in order | Images and parameter log | Only approved references; failed images not linked |
+| 6. QC | Per-image verdict | Seven dimensions; reject verdict includes instructions |
+| 7. Redo or register | Registry | Usable images have a purpose; rejects leave the reference folder |
+| 8. Batch consistency | Side-by-side conclusion | Deviations handled; counts reconcile |
 
-## 目錄結構
+## Quality gates
+
+- No generation without a plan and an acceptance sentence.
+- Identity references come only from approved character sheets.
+- Rejected images never re-enter the reference chain.
+- Batch output is compared side by side, not judged one image at a time.
+
+## Common failure modes
+
+- A different face on every image because no identity anchor exists.
+- Style words that drift because the medium was never classified.
+- A batch with no order, so later images inherit earlier mistakes.
+- Hand artifacts that were visible in the reference and copied forward.
+
+## Repository layout
 
 ```text
 pygmalion-brush/
-├── SKILL.md                        # 自動觸發入口與核心工作流
-├── README.md                       # 使用說明
+├── SKILL.md                        # Auto-trigger entry and core workflow
+├── README.md                     # This page (English)
+├── README.zh-TW.md               # Traditional Chinese guide
+├── README.zh-CN.md               # Simplified Chinese guide
 ├── LICENSE                         # MIT
 ├── assets/
-│   ├── banner.jpg              # 1600×500 系列 banner
-│   ├── demo.png                    # 1792×1024 主視覺
-│   ├── demo.mp4                    # 15 秒、720p 演示影片（有聲）
-│   └── demo.webp                    # 15 秒自動播放 WebP（20 fps）
+│   ├── banner.jpg                  # 1600×500 series banner
+│   ├── demo.png                    # 1792×1024 key visual
+│   ├── demo.mp4                    # 15-second, 720p demo (with audio)
+│   └── demo.webp                    # 15-second autoplay WebP (20 fps)
 ├── references/
-│   ├── style-distillation.md       # 媒介判斷、視覺語法、四類測試、畫風卡
-│   ├── character-sheets.md         # 角色抽取、必要視圖、身份錨點、命名
-│   └── plan-and-qc.md              # 生成計畫表、七維度質檢、重做迴圈
+│   ├── style-distillation.md       # Medium, visual grammar, four test classes, style card
+│   ├── character-sheets.md         # Cast extraction, required views, identity anchors, naming
+│   └── plan-and-qc.md              # Generation plan, seven-dimension QC, redo loop
 └── examples/
-    ├── prompts.md                  # 六條會路由到本技能的提示詞
-    └── character-sheet.md          # 可複製的角色設定卡模板
+    ├── prompts.md                  # Six prompts that route here
+    └── character-sheet.md          # Copyable character-sheet template
 ```
 
-## 獨立性
+## Independence
 
-本專案是完整、可單獨發布的 Skill：自帶入口、方法文件、範例與 MIT 授權，不依賴系列中的其他專案，也不引用專案外路徑。缺少生圖工具時，會降級為計畫、提示詞與檢查表，工作流仍可走完。版本與更新以本資料夾為單位。
+This repository is one self-contained folder. It does not require another Mousai Atelier project or a built-in image tool. Without an image tool it degrades to plans, prompts, and checklists; it never claims an image was rendered when it was not.
 
-## 客製化
+## Customization
 
-可以改：
+You can change:
 
-- `description` 的觸發詞，對齊團隊用語。
-- 畫風卡的欄位與材質清單。
-- 命名規則、目錄層級、registry 欄位。
-- 品質檢查的判定門檻（例如更嚴格地拒絕手部瑕疵）。
+- Edit trigger words in `description` to match your team's vocabulary.
+- Change style-card fields and material lists.
+- Adjust naming rules, directory levels, and registry columns.
+- Tighten QC thresholds, for example by rejecting any visible hand defect.
 
-不要破壞：
+Keep these invariants:
 
-- 生成前必須有計畫與驗收句。
-- 身份參考只能來自已驗收的設定圖。
-- 退回圖不得留在參考鏈。
-- 預設不提交生成，需使用者明確要求。
+- Keep the rule that generation requires a plan and acceptance sentence.
+- Keep identity references limited to approved sheets.
+- Keep rejected images out of the reference chain.
+- Keep the default of planning rather than submitting generation.
 
-## 系列導覽
+## Mousai Atelier
 
-十個專案彼此獨立；你現在看的是第 07 個。只安裝這一個也能完整運作。
+Mousai Atelier is a set of ten independent, auto-triggering Agent Skills. Each folder installs and ships on its own; use only the ones you need.
 
-| # | 專案 | 一句話 |
+| # | Skill | What it delivers |
 |---|---|---|
-| 01 | [Aeolus Reel](https://github.com/dirty1234dirty-dev/aeolus-reel) | 把故事、口播、需求變成有鏡頭語言的動畫與影片提示詞 |
-| 02 | [Ares Tileforge](https://github.com/dirty1234dirty-dev/ares-tileforge) | 從遊戲企劃到 2D 可玩原型，管手感、關卡與數值 |
-| 03 | [Clio Codex](https://github.com/dirty1234dirty-dev/clio-codex) | 學術檢索、精讀、寫作、潤色、審稿回覆的完整流水線 |
-| 04 | [Theia Figure](https://github.com/dirty1234dirty-dev/theia-figure) | 論文配圖從分析、定風格、出圖到可編輯 PPT |
-| 05 | [Calliope Press](https://github.com/dirty1234dirty-dev/calliope-press) | 選題、調研、寫稿、去 AI 味、一稿多平台 |
-| 06 | [Daedalus Deck](https://github.com/dirty1234dirty-dev/daedalus-deck) | 海報、信息圖、簡報、Logo、公眾號排版的視覺決策 |
-| 07 | **Pygmalion Brush**（本專案） | 角色設定、風格蒸餾、漫畫分頁與批量出圖質檢 |
-| 08 | [Hephaestus Patch](https://github.com/dirty1234dirty-dev/hephaestus-patch) | 變更計畫、合併衝突、架構圖、HTML 原型與 PR 梳理 |
-| 09 | [Telchine Rig](https://github.com/dirty1234dirty-dev/telchine-rig) | Blender / Maya / ZBrush 的製作路線、檢查表與交接 |
-| 10 | [Metis Foundry](https://github.com/dirty1234dirty-dev/metis-foundry) | 打造、驗證、評測、維護你自己的 Agent Skill |
-
-## 由 OLITHM 製作
-
-<p align="center">
-  <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img src="https://img.shields.io/badge/OLITHM-olithm.com-F472B6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="OLITHM 官方網站"></a>
-  <a href="https://github.com/dirty1234dirty-dev?tab=repositories"><img src="https://img.shields.io/badge/GitHub-更多專案-0D1117?style=for-the-badge&logo=github&logoColor=white" alt="更多專案"></a>
-</p>
-
-Mousai Atelier 是 [OLITHM](https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush) 的開源 Agent Skills 系列。若你需要 LLM API 中轉、下載工具、自動化或客製技能，歡迎從官網開始。
+| 01 | [Aeolus Reel](https://github.com/dirty1234dirty-dev/aeolus-reel) | Shot tables, style locks, video prompts, edit QA |
+| 02 | [Ares Tileforge](https://github.com/dirty1234dirty-dev/ares-tileforge) | 2D playable slice, sprites, level pacing, balance |
+| 03 | [Clio Codex](https://github.com/dirty1234dirty-dev/clio-codex) | Literature review, reading cards, drafts, review replies |
+| 04 | [Theia Figure](https://github.com/dirty1234dirty-dev/theia-figure) | Figure contracts, journal-style figures, editable PPTX |
+| 05 | [Calliope Press](https://github.com/dirty1234dirty-dev/calliope-press) | Topics, research, long-form drafts, de-AI editing |
+| 06 | [Daedalus Deck](https://github.com/dirty1234dirty-dev/daedalus-deck) | Posters, infographics, decks, logos, article layout |
+| 07 | [**Pygmalion Brush** (this project)](https://github.com/dirty1234dirty-dev/pygmalion-brush) | Character sheets, style distillation, batch QC |
+| 08 | [Hephaestus Patch](https://github.com/dirty1234dirty-dev/hephaestus-patch) | Change plans, merge triage, diagrams, PR summaries |
+| 09 | [Telchine Rig](https://github.com/dirty1234dirty-dev/telchine-rig) | Blender / Maya / ZBrush routes, checklists, handoff |
+| 10 | [Metis Foundry](https://github.com/dirty1234dirty-dev/metis-foundry) | SKILL.md, triggers, routing tests, evaluation, maintenance |
 
 <!-- community:start -->
-## 貢獻者與社群
+## Contributors and community
 
 <p align="center">
   <a href="https://github.com/dirty1234dirty-dev/pygmalion-brush/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=dirty1234dirty-dev/pygmalion-brush&max=100&columns=14" alt="Pygmalion Brush · 角色繪圖工坊 貢獻者" />
+    <img src="https://contrib.rocks/image?repo=dirty1234dirty-dev/pygmalion-brush&max=100&columns=14" alt="Pygmalion Brush contributors" />
   </a>
 </p>
 
-[完整貢獻名單](https://github.com/dirty1234dirty-dev/pygmalion-brush/graphs/contributors) · [系列貢獻牆](https://github.com/dirty1234dirty-dev/dirty1234dirty-dev/blob/main/CONTRIBUTORS.md)
+[Full contributor list](https://github.com/dirty1234dirty-dev/pygmalion-brush/graphs/contributors) · [Series contributors wall](https://github.com/dirty1234dirty-dev/dirty1234dirty-dev/blob/main/CONTRIBUTORS.md)
 
-這個技能由社群一起打磨：回報觸發錯誤、補充範例、修正文件，都會讓它更可靠。
+This skill is polished by its community: trigger bug reports, extra examples, and documentation fixes all make it more reliable.
 
-- [參與貢獻](CONTRIBUTING.md)：問題回報、文件修正、範例補充、PR
-- [行為準則](CODE_OF_CONDUCT.md)：讓討論保持專業與友善
-- [安全性政策](SECURITY.md)：漏洞請私下回報，不要開公開 Issue
-- [支援與贊助](SUPPORT.md)：取得協助、企業合作、贊助這個專案
-- [Discussions](https://github.com/dirty1234dirty-dev/pygmalion-brush/discussions)：提問、分享用法、投票選下一批功能
+- [Contributing](CONTRIBUTING.md): bug reports, documentation fixes, examples, and pull requests
+- [Code of Conduct](CODE_OF_CONDUCT.md): keep discussions professional and welcoming
+- [Security policy](SECURITY.md): report vulnerabilities privately, never in a public issue
+- [Support and sponsorship](SUPPORT.md): get help, discuss partnerships, sponsor the project
+- [Discussions](https://github.com/dirty1234dirty-dev/pygmalion-brush/discussions): ask questions, share usage, vote on the roadmap
 
-如果這個專案幫你省下時間，歡迎按 Star、分享給需要的人，或透過 [Buy Me a Coffee](https://buymeacoffee.com/dirty1234dj) 或 [olithm.com/me](https://www.olithm.com/me)（充值額度可同時用於 OlithmRouter 中轉，也視為贊助） 支持後續維護。
+If this project saves you time, star it, share it with someone who needs it, or support maintenance through [Buy Me a Coffee](https://buymeacoffee.com/dirty1234dj) or [olithm.com/me](https://www.olithm.com/me) (credit top-ups are usable through the OlithmRouter relay and count as sponsorship).
 <!-- community:end -->
 
-## 授權
+## License
 
-本專案以 MIT 授權發布。可商用、可修改、可再發布；所有文字、示例與程式均為原創，專案內不含其他專案的程式碼，也不標註來源。再發布時請保留本專案的授權聲明。
+MIT. See [LICENSE](LICENSE). You may use, modify, and redistribute this skill; keep the copyright and permission notice.
 
-## English summary
+## Made by OLITHM
 
-Pygmalion Brush is a standalone Agent Skill for AI image production. It turns a brief, a reference image, or a story into reusable character sheets, style cards, batch generation plans, and QC records. It classifies the medium before distilling style, defines required character views and identity anchors, keeps failed assets out of the reference chain, and defaults to planning rather than submitting generations. It runs without any other project in the series and without a built-in image tool, falling back to plans, prompts, and checklists.
+[OLITHM](https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush) builds agent skills, LLM tooling, and cross-platform software. Visit [olithm.com](https://olithm.com/) for products, services, and support.
+
+If this skill saves you time, star the repository or share it with someone who needs it.
 
 ---
 
