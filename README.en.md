@@ -79,10 +79,10 @@ The skill separates planning from generation so identity anchors exist before an
 ## Demo
 
 <p align="center">
-  <a href="assets/demo.mp4"><img src="assets/demo.png" alt="Pygmalion Brush · Character & Style Pipeline demo" width="100%"></a>
+  <a href="assets/demo.mp4"><img src="assets/demo.gif" alt="Pygmalion Brush · Character & Style Pipeline 15-second autoplay demo" width="100%"></a>
 </p>
 
-<sub>Click the image to play the 15-second demo (MP4, 720p).</sub>
+<sub>The GIF loops automatically. Click it to open the MP4 with audio (1280×720).</sub>
 
 ## How auto-trigger works
 
@@ -128,7 +128,8 @@ pygmalion-brush/
 ├── assets/
 │   ├── banner.jpg                  # 1600×500 series banner
 │   ├── demo.png                    # 1792×1024 key visual
-│   └── demo.mp4                    # 15-second, 720p demo
+│   ├── demo.mp4                    # 15-second, 720p demo (with audio)
+│   └── demo.gif                    # 15-second autoplay GIF (8 fps)
 ├── references/
 │   ├── style-distillation.md       # Medium, visual grammar, four test classes, style card
 │   ├── character-sheets.md         # Cast extraction, required views, identity anchors, naming
