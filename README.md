@@ -1,0 +1,173 @@
+<p align="center">
+  <img src="assets/banner.jpg" alt="Pygmalion Brush — Mousai Atelier 07" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/dirty1234dirty-dev/pygmalion-brush"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-pygmalion--brush-0D1117?style=flat-square&logo=github&logoColor=white"></a>
+  <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img alt="OLITHM" src="https://img.shields.io/badge/OLITHM-olithm.com-F472B6?style=flat-square&logo=googlechrome&logoColor=white"></a>
+  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-Mousai%20Atelier-8B5CF6?style=flat-square">
+  <img alt="MIT" src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square">
+</p>
+
+# Pygmalion Brush · 角色與畫風流水線
+
+> Mousai Atelier（繆思工坊）系列第 07 個專案 · 由 [OLITHM](https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush) 製作。
+
+
+把角色需求、參考圖與故事，變成可重複使用的設定資產、生成計畫與通過檢查的圖片。Mousai Atelier（繆思工坊）系列專案之一，單獨安裝即可使用。
+
+## 這是什麼
+
+AI 出圖最常見的浪費，不是算力，而是沒有資產管理：同一角色每張圖都重新發明，畫風每次靠形容詞猜，批量生成沒有順序，失敗圖又被拿去當下一次的參考。
+
+Pygmalion Brush 處理四件事：
+
+- **角色設定**：從文字或群像抽出角色，建立頭部正背面、身體正背面、服裝與狀態變體。
+- **畫風蒸餾**：判斷媒介大類，抽取視覺語法與材質錨點，用多輪測試收斂成畫風卡。
+- **生成計畫**：把生成拆成有順序、有輸出路徑、有參考圖角色、有驗收條件的任務表；預設不直接提交生成。
+- **品質檢查**：用七個固定維度檢查每張圖，給出可用、只作氣氛、退回三種判定。
+
+適合：個人插畫、漫畫、角色設定、遊戲美術前期、需要跨批次維持身份一致的小團隊。
+
+不適合：只要單張、一次性、不需要延續性的圖；也不處理授權談判或真實人物肖像的合規判斷。
+
+## 安裝
+
+每個 Agent 客戶端都有自己的 skills 目錄。把本資料夾複製進去，並將資料夾改名為 `pygmalion-brush`：
+
+```bash
+# 取得專案
+git clone https://github.com/dirty1234dirty-dev/pygmalion-brush.git
+
+# Claude Code
+mkdir -p "$HOME/.claude/skills"
+cp -R pygmalion-brush ~/.claude/skills/pygmalion-brush
+
+# Codex
+mkdir -p ~/.codex/skills
+cp -R pygmalion-brush ~/.codex/skills/pygmalion-brush
+
+# OpenCode（裝在專案內）
+mkdir -p .opencode/skills
+cp -R pygmalion-brush .opencode/skills/pygmalion-brush
+```
+
+其他支援 Agent Skills 的客戶端（Qoder、Cursor、Gemini CLI 等），把資料夾放進它的 skills 目錄即可，路徑以官方文件為準。安裝後開新會話，直接說需求，Agent 會依 `description` 自動載入。
+
+> 一次只裝你要的專案，不要把整個系列倉庫塞進 skills 目錄。
+
+## 快速開始
+
+```text
+幫我設計角色三視圖並批量出圖，先給設定卡和計畫，不要直接生成。
+```
+
+```text
+從這張參考圖蒸餾出可複用的畫風；有生圖工具就做兩輪測試，沒有就給我測試矩陣與提示詞。
+```
+
+```text
+檢查這批生成圖的身份一致性和手部偽影，告訴我哪些只能當氣氛參考。
+```
+
+## 演示
+
+[![Pygmalion Brush 主視覺](assets/demo.png)](assets/demo.mp4)
+
+[觀看 15 秒演示影片](assets/demo.mp4)（MP4，1280×720，附原創環境音）
+
+畫面為以生成式工具製作的原創示意，用來說明工作流與交付型態；影片由主視覺的慢速運鏡、功能字幕與進度條構成，不是實際軟體介面，也不含第三方商標圖像或素材。
+
+## 自動觸發怎麼運作
+
+- `description` 同時寫了能力、英文意圖與雙語觸發詞，例如「角色三視圖」「畫風蒸餾」「批量出圖」「character sheet」「style distill」。
+- 使用者提到角色設定、立繪正背面、漫畫頁、參考圖資產、生成圖質檢時，應命中本技能。
+- 若只是排版、海報或簡報，不應命中；這些屬於視覺設計決策，不需要角色資產流程。
+- 要縮小觸發範圍，改 `SKILL.md` 的 description 即可，工作流不必動；要擴大，加入你團隊實際會說的詞。
+
+## 工作流
+
+| 階段 | 產出 | 完成條件 |
+|---|---|---|
+| 讀懂簡報 | 一頁需求摘要 | 用途、角色、禁用元素、交付數與驗收方式齊全 |
+| 定畫風錨點 | 畫風卡＋測試圖或測試矩陣 | 有工具時兩輪四類已讀圖；無工具時標記未渲染 |
+| 建角色設定卡 | 身份錨點＋獨立視圖 | 背景乾淨、無混景別、命名入庫 |
+| 寫生成計畫 | 任務表 | 每列有路徑、參考角色與驗收句 |
+| 按序生成 | 圖片與參數紀錄 | 只引用已驗收參考，失敗圖不回鏈 |
+| 品質檢查 | 逐張判定 | 七維度有結論，退回有指令 |
+| 重做或登記 | registry | 可用圖有用途，退回圖移出參考目錄 |
+| 批次一致性 | 並排比對結論 | 偏離項有處理，數量對得上 |
+
+## 目錄結構
+
+```text
+pygmalion-brush/
+├── SKILL.md                        # 自動觸發入口與核心工作流
+├── README.md                       # 使用說明
+├── LICENSE                         # MIT
+├── assets/
+│   ├── banner.jpg              # 1600×500 系列 banner
+│   ├── demo.png                    # 1792×1024 主視覺
+│   └── demo.mp4                    # 15 秒、720p 演示影片
+├── references/
+│   ├── style-distillation.md       # 媒介判斷、視覺語法、四類測試、畫風卡
+│   ├── character-sheets.md         # 角色抽取、必要視圖、身份錨點、命名
+│   └── plan-and-qc.md              # 生成計畫表、七維度質檢、重做迴圈
+└── examples/
+    ├── prompts.md                  # 六條會路由到本技能的提示詞
+    └── character-sheet.md          # 可複製的角色設定卡模板
+```
+
+## 獨立性
+
+本專案是完整、可單獨發布的 Skill：自帶入口、方法文件、範例與 MIT 授權，不依賴系列中的其他專案，也不引用專案外路徑。缺少生圖工具時，會降級為計畫、提示詞與檢查表，工作流仍可走完。版本與更新以本資料夾為單位。
+
+## 客製化
+
+可以改：
+
+- `description` 的觸發詞，對齊團隊用語。
+- 畫風卡的欄位與材質清單。
+- 命名規則、目錄層級、registry 欄位。
+- 品質檢查的判定門檻（例如更嚴格地拒絕手部瑕疵）。
+
+不要破壞：
+
+- 生成前必須有計畫與驗收句。
+- 身份參考只能來自已驗收的設定圖。
+- 退回圖不得留在參考鏈。
+- 預設不提交生成，需使用者明確要求。
+
+## 系列導覽
+
+十個專案彼此獨立；你現在看的是第 07 個。只安裝這一個也能完整運作。
+
+| # | 專案 | 一句話 |
+|---|---|---|
+| 01 | [Aeolus Reel](https://github.com/dirty1234dirty-dev/aeolus-reel) | 把故事、口播、需求變成有鏡頭語言的動畫與影片提示詞 |
+| 02 | [Ares Tileforge](https://github.com/dirty1234dirty-dev/ares-tileforge) | 從遊戲企劃到 2D 可玩原型，管手感、關卡與數值 |
+| 03 | [Clio Codex](https://github.com/dirty1234dirty-dev/clio-codex) | 學術檢索、精讀、寫作、潤色、審稿回覆的完整流水線 |
+| 04 | [Theia Figure](https://github.com/dirty1234dirty-dev/theia-figure) | 論文配圖從分析、定風格、出圖到可編輯 PPT |
+| 05 | [Calliope Press](https://github.com/dirty1234dirty-dev/calliope-press) | 選題、調研、寫稿、去 AI 味、一稿多平台 |
+| 06 | [Daedalus Deck](https://github.com/dirty1234dirty-dev/daedalus-deck) | 海報、信息圖、簡報、Logo、公眾號排版的視覺決策 |
+| 07 | **Pygmalion Brush**（本專案） | 角色設定、風格蒸餾、漫畫分頁與批量出圖質檢 |
+| 08 | [Hephaestus Patch](https://github.com/dirty1234dirty-dev/hephaestus-patch) | 變更計畫、合併衝突、架構圖、HTML 原型與 PR 梳理 |
+| 09 | [Telchine Rig](https://github.com/dirty1234dirty-dev/telchine-rig) | Blender / Maya / ZBrush 的製作路線、檢查表與交接 |
+| 10 | [Metis Foundry](https://github.com/dirty1234dirty-dev/metis-foundry) | 打造、驗證、評測、維護你自己的 Agent Skill |
+
+## 由 OLITHM 製作
+
+<p align="center">
+  <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img src="https://img.shields.io/badge/OLITHM-olithm.com-F472B6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="OLITHM 官方網站"></a>
+  <a href="https://github.com/dirty1234dirty-dev?tab=repositories"><img src="https://img.shields.io/badge/GitHub-更多專案-0D1117?style=for-the-badge&logo=github&logoColor=white" alt="更多專案"></a>
+</p>
+
+Mousai Atelier 是 [OLITHM](https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush) 的開源 Agent Skills 系列。若你需要 LLM API 中轉、下載工具、自動化或客製技能，歡迎從官網開始。
+
+## 授權
+
+本專案以 MIT 授權發布。可商用、可修改、可再發布；所有文字、示例與程式均為原創，專案內不含其他專案的程式碼，也不標註來源。再發布時請保留本專案的授權聲明。
+
+## English summary
+
+Pygmalion Brush is a standalone Agent Skill for AI image production. It turns a brief, a reference image, or a story into reusable character sheets, style cards, batch generation plans, and QC records. It classifies the medium before distilling style, defines required character views and identity anchors, keeps failed assets out of the reference chain, and defaults to planning rather than submitting generations. It runs without any other project in the series and without a built-in image tool, falling back to plans, prompts, and checklists.
