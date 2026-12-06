@@ -1,0 +1,186 @@
+<div align="center">
+  <img src="assets/banner.jpg" alt="Pygmalion Brush — Mousai Atelier 07" width="100%">
+</div>
+
+<h1 align="center">Pygmalion Brush · Character & Style Pipeline</h1>
+
+<p align="center"><b>Stop re-inventing the same character on every generation — and stop feeding failed images back as references.</b></p>
+
+<p align="center">
+  <a href="https://github.com/dirty1234dirty-dev/pygmalion-brush"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-pygmalion--brush-0D1117?style=flat-square&logo=github&logoColor=white"></a>
+  <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush"><img alt="OLITHM" src="https://img.shields.io/badge/OLITHM-olithm.com-4F9DFF?style=flat-square&logo=googlechrome&logoColor=white"></a>
+  <img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-Mousai%20Atelier-8B5CF6?style=flat-square">
+  <img alt="MIT" src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0.1-blue?style=flat-square">
+</p>
+
+<p align="center"><b>English</b> · <a href="README.md">繁體中文</a></p>
+
+<p align="center">Part of <b>Mousai Atelier</b> — ten standalone Agent Skills. Built by <a href="https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush">OLITHM</a>.</p>
+
+---
+
+## What it is
+
+Pygmalion Brush is a standalone Agent Skill for AI image production. It turns a brief, a reference image, or a story into reusable character sheets, style cards, batch generation plans, and QC records.
+
+- Character sheets: extract the cast from text or a group image, then define front/back head, front/back body, outfit, and state variants.
+- Style distillation: classify the medium, extract visual grammar and material anchors, and converge through a multi-round test matrix.
+- Generation plans: ordered tasks with output paths, reference roles, and acceptance sentences. The default is to plan, not submit.
+- Seven-dimension QC for every image, with three verdicts: usable, atmosphere-only, or reject.
+- Failed images are removed from the reference chain so the next batch does not inherit the defect.
+
+## Who it is for
+
+**Good fit:** Illustrators, comic artists, character designers, game-art pre-production teams, and small teams that need identity consistency across batches.
+
+**Not a fit:** One-off images that need no continuity, licensing negotiation, or compliance decisions about real people's likeness.
+
+## What you get
+
+- A one-page brief covering purpose, characters, banned elements, delivery count, and acceptance.
+- A style card plus test images or a test matrix.
+- Character sheets with identity anchors and clean, separate views.
+- A batch plan where every row has a path, a reference role, and an acceptance sentence.
+- Per-image QC verdicts and a registry of usable assets.
+
+## Install in 30 seconds
+
+Each project is one self-contained folder. Copy it into your agent's skills directory and keep the folder name as the skill name.
+
+```bash
+git clone https://github.com/dirty1234dirty-dev/pygmalion-brush.git
+
+# Claude Code
+mkdir -p "$HOME/.claude/skills"
+cp -R pygmalion-brush ~/.claude/skills/pygmalion-brush
+
+# Codex
+mkdir -p ~/.codex/skills
+cp -R pygmalion-brush ~/.codex/skills/pygmalion-brush
+
+# OpenCode (project-local)
+mkdir -p .opencode/skills
+cp -R pygmalion-brush .opencode/skills/pygmalion-brush
+```
+
+For other clients that support Agent Skills, copy the same folder into that client's skills directory; use the client's official documentation for the exact path. Open a new session after installing.
+
+## Quick start
+
+Ask naturally. These prompts are intended to route here:
+
+- Design a character turnaround and batch plan. Give me the sheet and plan first; do not generate yet.
+- Distill a reusable style from this reference. Run two test rounds if you have an image tool; otherwise give me the test matrix and prompts.
+- Check this batch for identity consistency and hand artifacts, and tell me which images are atmosphere-only.
+
+The skill separates planning from generation so identity anchors exist before any pixels are spent. When no image tool is available, it still produces sheets, prompts, and a QC matrix.
+
+## Demo
+
+<p align="center">
+  <a href="assets/demo.mp4"><img src="assets/demo.png" alt="Pygmalion Brush · Character & Style Pipeline demo" width="100%"></a>
+</p>
+
+<sub>Click the image to play the 15-second demo (MP4, 720p).</sub>
+
+## How auto-trigger works
+
+The agent reads only `name` and `description` from `SKILL.md` to decide whether to load this skill. The description packs four things into one line: the capability, English intent phrases, bilingual trigger words, and boundaries. That is why you can describe the task instead of calling a command.
+
+The skill is selected when your request matches that intent. If it does not trigger, name it once explicitly, for example: “Use the Pygmalion Brush skill to ...”. Then confirm that the installed folder is named `pygmalion-brush`.
+
+## Workflow
+
+| Stage | Output | Done when |
+|---|---|---|
+| 1. Read the brief | One-page brief | Purpose, characters, banned elements, count, acceptance |
+| 2. Set style anchors | Style card plus tests or matrix | Two rounds of four test classes, or marked unrendered |
+| 3. Build character sheets | Identity anchors and separate views | Clean background, no mixed views, named and registered |
+| 4. Write the plan | Task table | Every row has path, reference role, acceptance sentence |
+| 5. Generate in order | Images and parameter log | Only approved references; failed images not linked |
+| 6. QC | Per-image verdict | Seven dimensions; reject verdict includes instructions |
+| 7. Redo or register | Registry | Usable images have a purpose; rejects leave the reference folder |
+| 8. Batch consistency | Side-by-side conclusion | Deviations handled; counts reconcile |
+
+## Quality gates
+
+- No generation without a plan and an acceptance sentence.
+- Identity references come only from approved character sheets.
+- Rejected images never re-enter the reference chain.
+- Batch output is compared side by side, not judged one image at a time.
+
+## Common failure modes
+
+- A different face on every image because no identity anchor exists.
+- Style words that drift because the medium was never classified.
+- A batch with no order, so later images inherit earlier mistakes.
+- Hand artifacts that were visible in the reference and copied forward.
+
+## Repository layout
+
+```text
+pygmalion-brush/
+├── SKILL.md                        # Auto-trigger entry and core workflow
+├── README.md                       # Traditional Chinese guide
+├── README.en.md                    # This page
+├── LICENSE                         # MIT
+├── assets/
+│   ├── banner.jpg                  # 1600×500 series banner
+│   ├── demo.png                    # 1792×1024 key visual
+│   └── demo.mp4                    # 15-second, 720p demo
+├── references/
+│   ├── style-distillation.md       # Medium, visual grammar, four test classes, style card
+│   ├── character-sheets.md         # Cast extraction, required views, identity anchors, naming
+│   └── plan-and-qc.md              # Generation plan, seven-dimension QC, redo loop
+└── examples/
+    ├── prompts.md                  # Six prompts that route here
+    └── character-sheet.md          # Copyable character-sheet template
+```
+
+## Independence
+
+This repository is one self-contained folder. It does not require another Mousai Atelier project or a built-in image tool. Without an image tool it degrades to plans, prompts, and checklists; it never claims an image was rendered when it was not.
+
+## Customization
+
+You can change:
+
+- Edit trigger words in `description` to match your team's vocabulary.
+- Change style-card fields and material lists.
+- Adjust naming rules, directory levels, and registry columns.
+- Tighten QC thresholds, for example by rejecting any visible hand defect.
+
+Keep these invariants:
+
+- Keep the rule that generation requires a plan and acceptance sentence.
+- Keep identity references limited to approved sheets.
+- Keep rejected images out of the reference chain.
+- Keep the default of planning rather than submitting generation.
+
+## Mousai Atelier
+
+Mousai Atelier is a set of ten independent, auto-triggering Agent Skills. Each folder installs and ships on its own; use only the ones you need.
+
+| # | Skill | What it delivers |
+|---|---|---|
+| 01 | [Aeolus Reel](https://github.com/dirty1234dirty-dev/aeolus-reel) | Shot tables, style locks, video prompts, edit QA |
+| 02 | [Ares Tileforge](https://github.com/dirty1234dirty-dev/ares-tileforge) | 2D playable slice, sprites, level pacing, balance |
+| 03 | [Clio Codex](https://github.com/dirty1234dirty-dev/clio-codex) | Literature review, reading cards, drafts, review replies |
+| 04 | [Theia Figure](https://github.com/dirty1234dirty-dev/theia-figure) | Figure contracts, journal-style figures, editable PPTX |
+| 05 | [Calliope Press](https://github.com/dirty1234dirty-dev/calliope-press) | Topics, research, long-form drafts, de-AI editing |
+| 06 | [Daedalus Deck](https://github.com/dirty1234dirty-dev/daedalus-deck) | Posters, infographics, decks, logos, article layout |
+| 07 | [**Pygmalion Brush** (this project)](https://github.com/dirty1234dirty-dev/pygmalion-brush) | Character sheets, style distillation, batch QC |
+| 08 | [Hephaestus Patch](https://github.com/dirty1234dirty-dev/hephaestus-patch) | Change plans, merge triage, diagrams, PR summaries |
+| 09 | [Telchine Rig](https://github.com/dirty1234dirty-dev/telchine-rig) | Blender / Maya / ZBrush routes, checklists, handoff |
+| 10 | [Metis Foundry](https://github.com/dirty1234dirty-dev/metis-foundry) | SKILL.md, triggers, routing tests, evaluation, maintenance |
+
+## License
+
+MIT. See [LICENSE](LICENSE). You may use, modify, and redistribute this skill; keep the copyright and permission notice.
+
+## Made by OLITHM
+
+[OLITHM](https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush) builds agent skills, LLM tooling, and cross-platform software. Visit [olithm.com](https://olithm.com/) for products, services, and support.
+
+If this skill saves you time, star the repository or share it with someone who needs it.
