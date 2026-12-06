@@ -207,3 +207,14 @@ MIT. See [LICENSE](LICENSE). You may use, modify, and redistribute this skill; k
 [OLITHM](https://olithm.com/?utm_source=github&utm_medium=repo&utm_campaign=pygmalion-brush) builds agent skills, LLM tooling, and cross-platform software. Visit [olithm.com](https://olithm.com/) for products, services, and support.
 
 If this skill saves you time, star the repository or share it with someone who needs it.
+
+---
+
+<details>
+<summary>🔎 關鍵詞 / Keywords：圖像資產 Agent Skill · 角色設定 · 畫風蒸餾 · 批量生成（點開展開）</summary>
+
+**繁中**：圖像資產技能、繪圖 Agent Skill、角色設定、角色三視圖、角色立繪、畫風蒸餾、批量生成、生圖提示詞、漫畫分頁、品質檢查、身份一致性、手部偽影
+
+**English**: character sheet agent skill · character turnaround · style distillation · batch image generation · image prompts · manga pages · art QC · identity consistency · artifact fixes
+
+</details>
